@@ -51,7 +51,7 @@ window.PRISM.CONFIG = {
  // Feel & Juice
   SLOWMO_SCALE: 0.22,          // 22% speed (~4.5x slower) instead of 0.16 — keeps momentum readable without feeling frozen
   SLOWMO_ENTER_SPEED: 12,      // smoother ease into slow-mo
-  SLOWMO_EXIT_SPEED: 10,       // gentler ramp back to full speed so shots don't feel jarring
+  SLOWMO_EXIT_SPEED: 20,       // gentler ramp back to full speed so shots don't feel jarring
   SLOWMO_MAX_WINDOW: 3.5,      // slightly more breathing room to line up bank shots
   HITSTOP_KILL: 0.055,         // 55ms freeze frame makes kills feel weightier and easier to track
   HITSTOP_BOSS_HIT: 0.08,
