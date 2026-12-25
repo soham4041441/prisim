@@ -49,14 +49,14 @@ window.PRISM.CONFIG = {
   MIN_SPEED_TO_SLICE: 180,
 
  // Feel & Juice
-  SLOWMO_SCALE: 0.22,          // 22% speed (~4.5x slower) instead of 0.16 — keeps momentum readable without feeling frozen
+  SLOWMO_SCALE: 0.25,          // 22% speed (~4.5x slower) instead of 0.16 — keeps momentum readable without feeling frozen
   SLOWMO_ENTER_SPEED: 12,      // smoother ease into slow-mo
-  SLOWMO_EXIT_SPEED: 20,       // gentler ramp back to full speed so shots don't feel jarring
+  SLOWMO_EXIT_SPEED: 18,       // gentler ramp back to full speed so shots don't feel jarring
   SLOWMO_MAX_WINDOW: 3.5,      // slightly more breathing room to line up bank shots
-  HITSTOP_KILL: 0.055,         // 55ms freeze frame makes kills feel weightier and easier to track
+  HITSTOP_KILL: 0.06,         // 55ms freeze frame makes kills feel weightier and easier to track
   HITSTOP_BOSS_HIT: 0.08,
   HITSTOP_BOSS_KILL: 0.22,
-  RESTART_DELAY: 0.25,         // matches your comment intent and gives a brief beat to process why you shattered
+  RESTART_DELAY: 0.5,         // matches your comment intent and gives a brief beat to process why you shattered
   WAVE_TRANSITION_DELAY: 0.85, // short breather before the next wave spawns
 
   // Trajectory preview
