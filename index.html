@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PRISM — Ricochet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Minimal In-Game HUD -->
+    <div id="hud" class="hud hidden">
+      <div class="hud-left">
+        <div class="hud-stat">
+          <span class="hud-label">WAVE</span>
+          <span id="hud-wave" class="hud-value">01</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">SCORE</span>
+          <span id="hud-score" class="hud-value">0</span>
+        </div>
+        <div class="hud-stat hud-best-wrap">
+          <span class="hud-label">BEST</span>
+          <span id="hud-best" class="hud-value hud-dim">0</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div id="hud-wave-banner" class="wave-banner hidden"></div>
+        <div id="hud-boss-bar" class="boss-bar hidden">
+          <div class="boss-label">
+            <span id="boss-name">HEXAGON</span>
+            <span id="boss-hp-text">4/4</span>
+          </div>
+          <div class="boss-track">
+            <div id="boss-fill" class="boss-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div id="hud-color-strip" class="color-strip" title="Wall bounce color order"></div>
+        <div id="hud-combo-wrap" class="combo-wrap hidden">
+          <span id="hud-combo" class="combo-value">×2</span>
+          <span class="combo-label">CHAIN</span>
+        </div>
+        <div class="hud-controls">
+          <button id="btn-mute" class="icon-btn" title="Toggle Sound (M)" aria-label="Toggle Sound">
+            <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+          <button id="btn-pause" class="icon-btn" title="Pause (Esc)" aria-label="Pause">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="8" y1="5" x2="8" y2="19"></line>
+              <line x1="16" y1="5" x2="16" y2="19"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle Aim / Dash Prompt (fades out after first dash) -->
+    <div id="hint-bar" class="hint-bar hidden">
+      <span>HOLD &amp; AIM</span>
+      <span class="hint-dot"></span>
+      <span>RELEASE TO DASH</span>
+      <span class="hint-dot"></span>
+      <span>BOUNCE TO SHIFT COLOR</span>
+    </div>
+
+    <!-- Title Overlay (live animated arena runs behind it!) -->
+    <div id="title-overlay" class="overlay">
+      <div class="title-card">
+        <div class="title-badge">RICOCHET ARENA</div>
+        <h1 class="title-logo">PR<span>I</span>SM</h1>
+        <p class="title-tagline">Slow-mo bank shots. Color-matched kills. One dash reset at a time.</p>
+
+        <div class="title-actions">
+          <button id="btn-play" class="btn-primary">PLAY</button>
+          <button id="btn-boss" class="btn-secondary" title="Jump straight to Wave 10 Boss">BOSS W10</button>
+        </div>
+
+        <div class="title-options">
+          <button id="btn-aim-mode" class="chip-btn" title="Switch aiming feel">
+            <span class="chip-k">AIM</span>
+            <span id="aim-mode-label" class="chip-v">DIRECT</span>
+          </button>
+          <button id="btn-color-mode" class="chip-btn" title="Color-match ricochet rule">
+            <span class="chip-k">COLOR</span>
+            <span id="color-mode-label" class="chip-v">MATCH</span>
+          </button>
+        </div>
+
+        <div class="title-rules">
+          <div class="rule-item">
+            <span class="rule-swatch swatch-cyan"></span>
+            <span class="rule-swatch swatch-magenta"></span>
+            <span class="rule-swatch swatch-amber"></span>
+            <span>Bounce off walls to shift color &amp; smash matching targets</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-key">CLICK</span>
+            <span>Hold for slow-mo aim, release to dash &amp; slice</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-key">0.2s</span>
+            <span>Instant shatter restart — chain kills to stay charged</span>
+          </div>
+        </div>
+
+        <div id="title-best" class="title-best hidden">BEST SCORE: <strong>0</strong> &nbsp;·&nbsp; BEST WAVE: <strong>1</strong></div>
+      </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div id="pause-overlay" class="overlay hidden">
+      <div class="pause-card">
+        <h2 class="pause-title">PAUSED</h2>
+        <div class="pause-stats">
+          <div><span class="hud-label">WAVE</span><strong id="pause-wave">01</strong></div>
+          <div><span class="hud-label">SCORE</span><strong id="pause-score">0</strong></div>
+          <div><span class="hud-label">BEST</span><strong id="pause-best">0</strong></div>
+        </div>
+        <div class="pause-actions">
+          <button id="btn-resume" class="btn-primary">RESUME</button>
+          <button id="btn-restart-wave" class="btn-secondary">RESTART WAVE</button>
+          <button id="btn-restart-run" class="btn-secondary">NEW RUN</button>
+          <button id="btn-menu" class="btn-ghost">MENU</button>
+        </div>
+        <div class="title-options">
+          <button id="btn-pause-aim" class="chip-btn">
+            <span class="chip-k">AIM</span>
+            <span id="pause-aim-label" class="chip-v">DIRECT</span>
+          </button>
+          <button id="btn-pause-color" class="chip-btn">
+            <span class="chip-k">COLOR</span>
+            <span id="pause-color-label" class="chip-v">MATCH</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="src/constants.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/particles.js"></script>
+  <script src="src/waves.js"></script>
+  <script src="src/game.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
