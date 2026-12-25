@@ -52,7 +52,7 @@ window.PRISM.CONFIG = {
   SLOWMO_SCALE: 0.16,
   SLOWMO_ENTER_SPEED: 18,
   SLOWMO_EXIT_SPEED: 20,
-  SLOWMO_MAX_WINDOW: 1.55, // real seconds of slow-mo stamina per dash charge (refills on kill)
+  SLOWMO_MAX_WINDOW: 3, // real seconds of slow-mo stamina per dash charge (refills on kill)
   HITSTOP_KILL: 0.04, // exact 40ms micro hit-stop
   HITSTOP_BOSS_HIT: 0.065,
   HITSTOP_BOSS_KILL: 0.16,
