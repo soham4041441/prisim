@@ -48,16 +48,16 @@ window.PRISM.CONFIG = {
   MAX_BOUNCES_BEFORE_STOP: 18,
   MIN_SPEED_TO_SLICE: 180,
 
-  // Feel & Juice
-  SLOWMO_SCALE: 0.16,
-  SLOWMO_ENTER_SPEED: 18,
-  SLOWMO_EXIT_SPEED: 20,
-  SLOWMO_MAX_WINDOW: 3, // real seconds of slow-mo stamina per dash charge (refills on kill)
-  HITSTOP_KILL: 0.04, // exact 40ms micro hit-stop
-  HITSTOP_BOSS_HIT: 0.065,
-  HITSTOP_BOSS_KILL: 0.16,
-  RESTART_DELAY: 0.1, // exact 0.2-second instant restart on shatter
-  WAVE_TRANSITION_DELAY: 0.55,
+ // Feel & Juice
+  SLOWMO_SCALE: 0.22,          // 22% speed (~4.5x slower) instead of 0.16 — keeps momentum readable without feeling frozen
+  SLOWMO_ENTER_SPEED: 12,      // smoother ease into slow-mo
+  SLOWMO_EXIT_SPEED: 10,       // gentler ramp back to full speed so shots don't feel jarring
+  SLOWMO_MAX_WINDOW: 3.5,      // slightly more breathing room to line up bank shots
+  HITSTOP_KILL: 0.055,         // 55ms freeze frame makes kills feel weightier and easier to track
+  HITSTOP_BOSS_HIT: 0.08,
+  HITSTOP_BOSS_KILL: 0.22,
+  RESTART_DELAY: 0.25,         // matches your comment intent and gives a brief beat to process why you shattered
+  WAVE_TRANSITION_DELAY: 0.85, // short breather before the next wave spawns
 
   // Trajectory preview
   PREVIEW_BOUNCES: 2,
