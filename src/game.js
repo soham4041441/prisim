@@ -588,7 +588,7 @@ window.PRISM = window.PRISM || {};
         this.slowMoStamina = Math.min(CONFIG.SLOWMO_MAX_WINDOW, this.slowMoStamina + rawDt * 1.35);
       }
 
-      const targetScale = wantsSlowMo ? CONFIG.SLOWMO_SCALE : 1.0;
+      const targetScale = wantsSlowMo ? CONFIG.SLOWMO_SCALE : 0.25;
       const blendRate = wantsSlowMo ? CONFIG.SLOWMO_ENTER_SPEED : CONFIG.SLOWMO_EXIT_SPEED;
       this.timeScale += (targetScale - this.timeScale) * Math.min(1, rawDt * blendRate);
       this.slowMoAmount = clamp((1 - this.timeScale) / (1 - CONFIG.SLOWMO_SCALE), 0, 1);
