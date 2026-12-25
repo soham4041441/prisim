@@ -56,7 +56,7 @@ window.PRISM.CONFIG = {
   HITSTOP_KILL: 0.04, // exact 40ms micro hit-stop
   HITSTOP_BOSS_HIT: 0.065,
   HITSTOP_BOSS_KILL: 0.16,
-  RESTART_DELAY: 0.2, // exact 0.2-second instant restart on shatter
+  RESTART_DELAY: 0.1, // exact 0.2-second instant restart on shatter
   WAVE_TRANSITION_DELAY: 0.55,
 
   // Trajectory preview
